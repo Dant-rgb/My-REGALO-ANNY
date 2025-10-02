@@ -1,0 +1,142 @@
+body {
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); /* Fondo bonito degradado */
+    color: #4a4a4a;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 90%;
+}
+
+h1 {
+    color: #d63384; /* Un rosa fuerte */
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Estilos del corazón */
+.heart-symbol {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s ease-out; /* Transición suave */
+    display: inline-block;
+    animation: pulse 1.5s infinite alternate; /* Animación de latido suave */
+}
+
+/* Animación de latido (siempre latiendo) */
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Efecto al pasar el ratón */
+.heart-symbol:hover {
+    transform: scale(1.3);
+    color: #e30000; /* Se pone más rojo al pasar el ratón */
+    animation: none; /* Detiene el latido suave */
+}
+
+/* Clase para el efecto de click */
+.clicked {
+    animation: pop 0.2s ease-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1.3); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1.3); }
+}
+/* --- NUEVOS ESTILOS PARA EL BLOQUEADOR DE INICIO --- */
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #d63384; /* Color de fondo fuerte */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.5em;
+    cursor: pointer;
+    z-index: 1000; /* Asegura que esté encima de todo */
+    transition: opacity 1s ease-out;
+}
+
+#welcome-overlay:hover {
+    background-color: #ff9a9e;
+}
+
+/* Oculta el contenido principal hasta que se haga clic */
+.hidden-content {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+
+/* --- NUEVOS ESTILOS PARA LA GALERÍA DE FOTOS --- */
+
+.photo-gallery {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ff9a9e; /* Línea separadora suave */
+}
+
+.photo-gallery h2 {
+    color: #d63384;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.photo-row {
+    display: flex; /* Para que las fotos se pongan lado a lado */
+    justify-content: space-around;
+    gap: 15px; /* Espacio entre las fotos */
+    margin-bottom: 15px;
+}
+
+.photo-row img {
+    width: 48%; /* Hace que cada foto ocupe casi la mitad del espacio */
+    max-width: 200px; /* Limita el tamaño máximo para que no sean gigantes */
+    height: auto;
+    border-radius: 15px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra elegante */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin deformarse */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Efecto al pasar el ratón: se agranda ligeramente y la sombra se intensifica */
+.photo-row img:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Asegurar que el layout funcione bien en teléfonos */
+@media (max-width: 600px) {
+    .photo-row {
+        flex-direction: column; /* Apila las fotos verticalmente en pantallas pequeñas */
+        align-items: center;
+    }
+    .photo-row img {
+        width: 80%; /* Las hace más grandes en el móvil */
+        margin-bottom: 10px;
+    }
+}
